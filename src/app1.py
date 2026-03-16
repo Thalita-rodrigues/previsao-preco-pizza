@@ -5,7 +5,7 @@ from sklearn.linear_model import LinearRegression
 #Para personalizar o nome da guia do navegador e o ícone da página, você pode usar a função st.set_page_config() no início do seu código. 
 st.set_page_config(page_title="Previsão de Preço de Pizzas", page_icon="🍕")
 
-# @algumacoisa são decoradores que você pode utilizar para que os dados fiquem salvos em cache, ou seja, para que o código não precise ser executado novamente toda vez que a página for atualizada. Isso é especialmente útil para operações que levam tempo, como carregar dados ou treinar modelos de machine learning.
+# (@algumacoisa) são decoradores que você pode utilizar para que os dados fiquem salvos em cache, ou seja, para que o código não precise ser executado novamente toda vez que a página for atualizada. Isso é especialmente útil para operações que levam tempo, como carregar dados ou treinar modelos de machine learning.
 @st.cache_data
 def carregar_dados():
     return pd.read_csv("pizzas.csv")

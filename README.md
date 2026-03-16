@@ -26,16 +26,14 @@ Os dados usados no treino estao no arquivo `pizzas.csv`.
 ```text
 pizza
 │
-├── data
-│   └── pizzas.csv
-│
 ├── notebooks
 │   └── teste.ipynb
 │
 ├── src
 │   ├── app.py
 │   └── app1.py
-│
+│   └── pizzas.csv
+|
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -65,12 +63,14 @@ pip install -r requirements.txt
 Versão básica:
 
 ```bash
+cd src
 streamlit run app.py
 ```
 
 Versão completa:
 
 ```bash
+cd src
 streamlit run app1.py
 ```
 

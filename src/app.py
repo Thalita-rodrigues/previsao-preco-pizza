@@ -1,20 +1,34 @@
 import streamlit as st
 import pandas as pd
-from sklearn.linear_model import LinearRegression   
+from sklearn.linear_model import LinearRegression
 
-df= pd.read_csv('pizzas.csv')
+# Carrega os dados em uma tabela (DataFrame).
+dados = pd.read_csv("pizzas.csv")
 
-model=LinearRegression()
-x= df[['diametro']]
-y= df[['preco']]
+# Separa entrada (X) e saida (y).
+X = dados[["diametro"]]
+y = dados[["preco"]]
 
+# Cria o modelo de regressao linear.
+modelo = LinearRegression()
 
-
-st.title('🍕Previsão de Preço de Pizzas')
+st.title("🍕 Previsao de Preco de Pizzas")
 st.divider()
-diametro=st.number_input('Digite o diâmetro da pizza', min_value=0, max_value=100, value=30, step=1, key='diametro')
 
-if st.button('Prever Preço'):
-    model.fit(x,y)
-    preco= model.predict([[diametro]])
-    st.write(f'O preço previsto para uma pizza de {diametro} cm é R$ {preco[0][0]:.2f}')
+# Usuario informa o diametro da pizza.
+diametro = st.number_input(
+    "Digite o diametro da pizza (cm)",
+    min_value=0,
+    max_value=100,
+    value=30,
+    step=1,
+)
+
+if st.button("Prever preco"):
+    # Treina o modelo com os dados do CSV.
+    modelo.fit(X, y)
+
+    # Faz a previsao para o diametro informado.
+    preco_previsto = modelo.predict([[diametro]])
+
+    st.success(f"Preco previsto para {diametro} cm: R$ {preco_previsto[0][0]:.2f}")
